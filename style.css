@@ -1,0 +1,117 @@
+body {
+  font-family: Arial;
+  margin: 0;
+  background: #9d8725;
+}
+
+/* NAV */
+nav {
+  background: #3d1313;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  color: #ffcc00;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+}
+
+nav ul li {
+  margin: 0 10px;
+}
+
+/* HERO */
+.hero {
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url("https://i.pinimg.com/originals/30/6f/7d/306f7d7157aaecc2bc75cb7ef0ad7788.jpg");
+  background-size: cover;
+  color: yellow;
+}
+
+/* SERVICES */
+.services {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* FORM */
+.form-section {
+  text-align: center;
+  background: black;
+  color: yellow;
+  padding: 20px;
+}
+
+/* TRACKING */
+.tracking {
+  text-align: center;
+  background: #1a1a1a;
+  color: white;
+  padding: 30px;
+}
+
+.progress-container {
+  width: 80%;
+  height: 20px;
+  background: #333;
+  margin: 10px auto;
+}
+
+#progressBar {
+  height: 100%;
+  width: 0%;
+  background: yellow;
+}
+
+.steps span {
+  margin: 10px;
+  opacity: 0.4;
+}
+
+.active {
+  opacity: 1;
+  color: yellow;
+}
+
+/* COUNT */
+.count-section {
+  text-align: center;
+  background: #111;
+  color: white;
+  padding: 30px;
+}
+
+/* ABOUT */
+.about {
+  text-align: center;
+  background: #222;
+  color: white;
+  padding: 30px;
+}
+
+/* CONTACT */
+.contact {
+  text-align: center;
+  background: #2b1b1b;
+  color: white;
+  padding: 30px;
+}
+
+footer {
+  text-align: center;
+  background: #f4acac;
+  padding: 10px;
+}

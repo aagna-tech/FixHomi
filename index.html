@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <title>FixHomi Services</title>
+
+  <style>
+    body{
+  font-family:'Segoe UI',sans-serif;
+  margin:0;
+  background:#f8fafc;
+  scroll-behavior:smooth;
+}
+
+    /* NAVBAR */
+    nav{
+  background:white;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+  position:sticky;
+  top:0;
+  z-index:1000;
+  color:#2563eb;
+}
+
+nav ul li a{
+  color:#1e293b;
+  text-decoration:none;
+  font-weight:bold;
+  transition:.3s;
+}
+
+nav ul li a:hover{
+  color:#2563eb;
+}
+    /* HERO WITH IMAGE SLIDER */
+    .hero {
+  animation: slideBg 1s infinite, fadeEffect 2s ease-in-out infinite;
+}
+
+@keyframes fadeEffect {
+  0% { opacity: 0.8; }
+  50% { opacity: 1; }
+  100% { opacity: 0.8; }
+}
+    .hero {
+      height: 400px;
+      position: relative;
+      text-align: center;
+      background-size: cover;
+      background-position: center;
+      animation: slideBg 10s infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    @keyframes slideBg {
+      0% { background-image: url("https://i.pinimg.com/originals/30/6f/7d/306f7d7157aaecc2bc75cb7ef0ad7788.jpg"); }
+      50% { background-image: url("https://tse2.mm.bing.net/th/id/OIP.b0m5KQ6ZeJ98Bwm92hJUiwHaEE?pid=Api&P=0&h=180"); }
+      100% { background-image: url("https://static.vecteezy.com/system/resources/thumbnails/041/437/241/small_2x/ai-generated-plumbing-issues-professional-plumbing-services-and-pipe-maintenance-by-a-plumber-generative-ai-photo.jpg"); }
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+
+    }
+
+    .hero-text{
+  position:relative;
+  color:white;
+  z-index:1;
+  animation:slideUp 1.5s ease;
+}
+
+.hero-text h1{
+  font-size:50px;
+}
+
+@keyframes slideUp{
+  from{
+    opacity:0;
+    transform:translateY(50px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+    /* TRUST */
+    .trust {
+      text-align: center;
+      padding: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    /* SERVICES */
+   .services {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 80px 20px;   
+  flex-wrap: wrap;
+}
+
+   .card{
+  background:white;
+  padding:25px;
+  width:220px;
+  height:220px;
+  text-align:center;
+  border-radius:20px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.1);
+  transition:.4s;
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 15px 35px rgba(37,99,235,.3);
+}
+
+.card img{
+  width:90px;
+  margin-bottom:15px;
+  transition:.3s;
+}
+
+.card:hover img{
+  transform:scale(1.1);
+}
+.card:hover {
+  transform: translateY(-10px) scale(1.05);
+}
+
+    /* FORM */
+    .form-section{
+  padding:40px;
+  text-align:center;
+  background:#1e293b;
+  color:white;
+}
+
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      width: 220px;
+      border-radius: 5px;
+      border: none;
+    }
+
+   button{
+  background:#22c55e;
+  color:white;
+  cursor:pointer;
+  font-weight:bold;
+  transition:.3s;
+}
+
+button:hover{
+  background:#16a34a;
+  transform:scale(1.05);
+}
+
+    /* LOADER */
+    .spinner {
+      border: 6px solid #f3f3f3;
+      border-top: 6px solid #ffcc00;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    /* TRACKING */
+    .progress-container {
+      width: 80%;
+      height: 20px;
+      background: #ddd;
+      margin: 20px auto;
+      border-radius: 10px;
+    }
+
+    #progressBar {
+      height: 100%;
+      width: 0%;
+      background: #ffcc00;
+      border-radius: 10px;
+    }
+
+    .steps {
+      display: flex;
+      justify-content: space-around;
+    }
+
+    .steps span {
+      opacity: 0.5;
+    }
+
+    .active {
+      opacity: 1;
+      color: #cdccc9;
+    }
+
+    footer{
+  background:#1e293b;
+  color:white;
+  padding:20px;
+}
+  </style>
+
+</head>
+
+<body>
+
+<nav>
+  <h2>🏠︎ FixHomi</h2>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+
+<div id="home" class="hero">
+  <div class="hero-text">
+    <h1>Home Services You Can Trust</h1>
+    <p>Book services easily at your home</p>
+  </div>
+</div>
+
+<div class="trust">⭐ 100+ Customers | 50+ Technicians</div>
+
+<!-- SERVICES -->
+
+<div class="services">
+
+  <div class="card" onclick="openPage('plumbing.html')">
+    <img src="https://cdn-icons-png.flaticon.com/512/1995/1995574.png" width="80"><br>
+    Plumbing
+  </div>
+
+  <div class="card" onclick="openPage('electrical.html')">
+    <img src="https://cdn-icons-png.flaticon.com/512/1995/1995486.png" width="80"><br>
+    Electrical
+  </div>
+
+  <div class="card" onclick="openPage('cleaning.html')">
+    <img src="https://cdn-icons-png.flaticon.com/512/2922/2922561.png" width="80"><br>
+    Cleaning
+  </div>
+
+  <div class="card" onclick="openPage('carpentry.html')">
+    <img src="https://cdn-icons-png.flaticon.com/512/1995/1995524.png" width="80"><br>
+    Carpentry
+  </div>
+
+</div>
+
+</div>
+
+<!-- BOOKING -->
+
+<div class="form-section">
+  <h2>Book Service</h2>
+
+<input type="text" id="name" placeholder="Your Name"><br> <input type="text" id="service" placeholder="Service"><br>
+
+<button onclick="bookService()">Book & Track</button>
+
+  <h3 id="msg"></h3>
+
+  <!-- LOADER -->
+
+  <div id="loader" style="display:none;">
+    <div class="spinner"></div>
+    <p>Processing...</p>
+  </div>
+</div>
+
+<!-- TRACKING -->
+
+<div id="tracking" style="display:none; text-align:center; padding:30px;">
+  <h2>🚚 Tracking</h2>
+  <p id="statusText">Waiting...</p>
+
+  <div class="progress-container">
+    <div id="progressBar"></div>
+  </div>
+
+  <div class="steps">
+    <span id="step1">Assigned</span>
+    <span id="step2">On Way</span>
+    <span id="step3">Arrived</span>
+  </div>
+
+<button onclick="startTracking()">Start Tracking</button>
+
+</div>
+
+<!-- ABOUT -->
+
+<div id="about" style="padding:30px; text-align:center;">
+  <h2>About Us</h2>
+  <p>FixHomi is a modern home service platform designed to connect customers with trusted and skilled professionals for everyday household needs. We offer a wide range of services including plumbing, electrical work, cleaning, and carpentry, all delivered at your doorstep with reliability and convenience. Our goal is to simplify home maintenance by providing fast booking, real-time service tracking, and transparent pricing. With a growing network of trained technicians, FixHomi ensures quality service, customer satisfaction, and a hassle-free experience every time.</p>
+</div>
+
+<!-- CONTACT -->
+
+<div id="contact" style="padding:30px; text-align:center;">
+  <h2>Contact</h2>
+  <p>Email: support@fixhomi.com</p>
+</div>
+
+<footer>© 2026 FixHomi</footer>
+
+<script>
+  
+  function openPage(page) {
+  window.location.href = page;
+}
+function bookService() {
+  let name = document.getElementById("name").value.trim();
+  let service = document.getElementById("service").value.trim();
+
+  if(name === "" || service === "") {
+    document.getElementById("msg").innerText = "⚠ Fill all fields!";
+    document.getElementById("msg").style.color = "red";
+    return;
+  }
+
+  document.getElementById("msg").innerText = "";
+  document.getElementById("loader").style.display = "block";
+
+  setTimeout(() => {
+    document.getElementById("loader").style.display = "none";
+    document.getElementById("tracking").style.display = "block";
+    document.getElementById("msg").innerText = "✅ Booking Confirmed!";
+    document.getElementById("msg").style.color = "lightgreen";
+  }, 2000);
+}
+
+function startTracking() {
+  let steps = [
+    {text:"Assigned", id:"step1", value:30},
+    {text:"On the Way", id:"step2", value:70},
+    {text:"Arrived", id:"step3", value:100}
+  ];
+
+  let i = 0;
+
+  function next() {
+    if(i < steps.length){
+      document.getElementById("statusText").innerText = steps[i].text;
+      document.getElementById("progressBar").style.width = steps[i].value + "%";
+      document.getElementById(steps[i].id).classList.add("active");
+      i++;
+      setTimeout(next, 2000);
+    }
+  }
+
+  next();
+}
+</script>
+
+</body>
+</html>

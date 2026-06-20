@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tracking</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .progress-container {
+      width: 80%;
+      height: 20px;
+      background: #ddd;
+      margin: 20px auto;
+      border-radius: 10px;
+    }
+
+    #progressBar {
+      height: 100%;
+      width: 0%;
+      background: #ffcc00;
+    }
+
+    .steps span {
+      margin: 10px;
+      opacity: 0.5;
+    }
+
+    .active {
+      opacity: 1;
+      color: green;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>🚚 Service Tracking</h2>
+
+<p id="statusText">Waiting...</p>
+
+<div class="progress-container">
+  <div id="progressBar"></div>
+</div>
+
+<div class="steps">
+  <span id="step1">Assigned</span>
+  <span id="step2">On Way</span>
+  <span id="step3">Arrived</span>
+</div>
+
+<button onclick="startTracking()">Start Tracking</button>
+
+<script>
+function startTracking() {
+  let steps = [
+    {text:"Assigned", id:"step1", value:30},
+    {text:"On the Way", id:"step2", value:70},
+    {text:"Arrived", id:"step3", value:100}
+  ];
+
+  let i = 0;
+
+  function next() {
+    if(i < steps.length){
+      document.getElementById("statusText").innerText = steps[i].text;
+      document.getElementById("progressBar").style.width = steps[i].value + "%";
+      document.getElementById(steps[i].id).classList.add("active");
+      i++;
+      setTimeout(next, 2000);
+    }
+  }
+
+  next();
+}
+</script>
+
+</body>
+</html>

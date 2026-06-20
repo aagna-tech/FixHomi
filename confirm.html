@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Booking Confirmation</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #000;
+      color: #ffcc00;
+      padding: 50px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>✅ Booking Confirmed</h2>
+
+<p id="details"></p>
+
+<script>
+let data = JSON.parse(localStorage.getItem("booking"));
+
+if(data){
+  document.getElementById("details").innerHTML =
+    "Name: " + data.name + "<br>" +
+    "Service: " + data.service + "<br>" +
+    "Time: " + data.time;
+} else {
+  document.getElementById("details").innerText = "No booking found!";
+}
+</script>
+
+</body>
+</html>

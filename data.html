@@ -1,0 +1,17 @@
+db.ref("bookings").on("value", (snapshot) => {
+  let data = snapshot.val();
+  let table = document.getElementById("data");
+  table.innerHTML = "";
+
+  for(let key in data){
+    let b = data[key];
+
+    table.innerHTML += `
+      <tr>
+        <td>${b.name}</td>
+        <td>${b.service}</td>
+        <td>${b.time}</td>
+      </tr>
+    `;
+  }
+});
